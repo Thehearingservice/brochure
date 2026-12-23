@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Hearing Service – Partnership Brochure</title>
+<style>
+  :root{--navy:#0b1f3f;--teal:#12a08c;--bg:#eef1f5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--navy)}
+  header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dde3ea;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+  header strong{font-size:15px}
+  header .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-block;border:0;border-radius:6px;padding:10px 16px;font:bold 14px Arial,Helvetica,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-ghost{background:#e9edf2;color:var(--navy)}
+  .btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  main img{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:6px;box-shadow:0 2px 10px rgba(11,31,63,.12);background:#fff}
+  .end{text-align:center;padding:8px 0 40px}
+  .modal{position:fixed;inset:0;z-index:10;background:rgba(11,31,63,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal[hidden]{display:none}
+  .box{background:#fff;border-radius:12px;max-width:420px;width:100%;padding:26px 24px 22px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .box h2{margin:0 0 8px;font-size:22px}
+  .box p{margin:0 0 18px;line-height:1.45;color:#3a4a63}
+  .box .row{display:flex;flex-direction:column;gap:10px}
+  .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:24px;line-height:1;color:#6b7686;cursor:pointer;padding:6px}
+  .small{font-size:12px;color:#6b7686;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <strong>The Hearing Service · Partnership Brochure</strong>
+  <div class="acts">
+    <button class="btn btn-teal" id="openAsk" type="button">Interested?</button>
+    <a class="btn btn-ghost" href="brochure.pdf" download>Download PDF</a>
+  </div>
+</header>
+<main>
+  <img src="p-1.jpg" alt="Page 1: Keep your patients' hearing care in your practice">
+  <img src="p-2.jpg" alt="Page 2: How the partnership works and what we provide" loading="lazy">
+  <img src="p-3.jpg" alt="Page 3: Option 1, room rental" loading="lazy">
+  <img src="p-4.jpg" alt="Page 4: Option 2, revenue share" loading="lazy">
+  <img src="p-5.jpg" alt="Page 5: Option 3, joint venture" loading="lazy">
+  <img src="p-6.jpg" alt="Page 6: The three options compared" loading="lazy">
+  <img src="p-7.jpg" alt="Page 7: New optical patients, and next steps" loading="lazy" id="last">
+  <div class="end"><button class="btn btn-teal" id="openAsk2" type="button">Interested? Let us know</button></div>
+</main>
+
+<div class="modal" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT">
+  <div class="box">
+    <button class="x" id="close" type="button" aria-label="Close">×</button>
+    <div id="q">
+      <h2 id="askT">Would this work for your practice?</h2>
+      <p>If any of the three options sounds interesting, book a quick 15-minute phone call with Hashim at a time that suits you.</p>
+      <div class="row">
+        <button class="btn btn-teal" id="yes" type="button">Yes – book a 15-min call</button>
+        <button class="btn btn-ghost" id="no" type="button">No, thank you</button>
+      </div>
+      <div class="small">Or call Hashim on <a href="tel:+447585657449">07585 657449</a></div>
+    </div>
+    <div id="thanks" hidden>
+      <h2>Thank you</h2>
+      <p>We won't take up any more of your time. If anything changes, call Hashim on <a href="tel:+447585657449">07585 657449</a> or reply to our email.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfyuDwHBl0kPkbDXe-2uxInmcWIvruypDPgfdeGY2J7C7mm8w/formResponse';
+  var BOOK = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0QT4jaGwuDyoCj5tQMTNTTZ6uOVoF_CIMTAPe0SyyTzLRwwjJE-Spu_iWUKUIYLqml643NFogR';
+  var q = new URLSearchParams(location.search);
+  var who = {e: q.get('e') || '', p: q.get('p') || '', b: q.get('b') || ''};
+  function log(answer){
+    var f = new URLSearchParams();
+    f.append('entry.1924317259', who.e || '(no email)');
+    f.append('entry.1677234343', who.p || '(unknown practice)');
+    f.append('entry.1838157540', who.b);
+    if (answer) f.append('entry.1369806887', answer);
+    try { return fetch(FORM, {method: 'POST', mode: 'no-cors', body: f, keepalive: true}).catch(function(){}); } catch (err) { return Promise.resolve(); }
+  }
+  // Log the brochure view once per visit
+  try { if (!sessionStorage.getItem('ths_v')) { sessionStorage.setItem('ths_v', '1'); log(''); } } catch (err) { log(''); }
+
+  var modal = document.getElementById('ask'), shown = false, answered = false;
+  function show(){ if (answered) return; modal.hidden = false; shown = true; document.getElementById('yes').focus(); }
+  function hide(){ modal.hidden = true; }
+  document.getElementById('openAsk').onclick = show;
+  document.getElementById('openAsk2').onclick = show;
+  document.getElementById('close').onclick = hide;
+  modal.addEventListener('click', function(ev){ if (ev.target === modal) hide(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') hide(); });
+
+  // Pop up once they reach the last page (or after 60 seconds of reading)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es, ob){ es.forEach(function(x){ if (x.isIntersecting && !shown) { ob.disconnect(); setTimeout(show, 1200); } }); }, {threshold: 0.4}).observe(document.getElementById('last'));
+  }
+  setTimeout(function(){ if (!shown) show(); }, 60000);
+
+  document.getElementById('yes').onclick = function(){
+    answered = true;
+    var go = function(){ location.href = BOOK; };
+    log('Yes').then(go); setTimeout(go, 1500);
+  };
+  document.getElementById('no').onclick = function(){
+    answered = true; log('No');
+    document.getElementById('q').hidden = true; document.getElementById('thanks').hidden = false;
+  };
+})();
+</script>
+</body>
+</html>
