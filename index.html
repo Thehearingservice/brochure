@@ -95,7 +95,7 @@
 
   // Pop up once they reach the last page (or after 60 seconds of reading)
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(es, ob){ es.forEach(function(x){ if (x.isIntersecting && !shown) { ob.disconnect(); setTimeout(show, 1200); } }); }, {threshold: 0.4}).observe(document.getElementById('last'));
+    new IntersectionObserver(function(es, ob){ es.forEach(function(x){ if (x.isIntersecting && !shown) { ob.disconnect(); setTimeout(show, 5000); } }); }, {threshold: 0.4}).observe(document.getElementById('last'));
   }
   setTimeout(function(){ if (!shown) show(); }, 60000);
 
